@@ -1,0 +1,37 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.sks'
+version = '0.0.1-SNAPSHOT'
+description = 'We mostly use different Aws services like dyanamo Db'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// AWS SDK v2 BOM (version example – replace with latest)
+	implementation platform('software.amazon.awssdk:bom:2.27.21')
+	// S3 client
+	implementation 'software.amazon.awssdk:s3'
+
+	//for Dyanamo DB Configuration
+	implementation "io.awspring.cloud:spring-cloud-aws-starter-dynamodb:3.3.0"  // version as needed [web:1]
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
