@@ -28,8 +28,15 @@ dependencies {
 	//for Dyanamo DB Configuration
 	implementation "io.awspring.cloud:spring-cloud-aws-starter-dynamodb:3.3.0"  // version as needed [web:1]
 
+	//adding this dependency for enhanced dynamo db
+	implementation 'software.amazon.awssdk:dynamodb-enhanced'
+
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
 }
 
 tasks.named('test') {

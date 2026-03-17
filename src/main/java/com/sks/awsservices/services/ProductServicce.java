@@ -18,23 +18,28 @@ public class ProductServicce {
     }
 
     public Product createProduct(Product product){
-        return this.productRepository.save(product);
+//        return this.productRepository.save(product);
+        return null;
     }
 
     public List<Product> getAllProducts(){
-        return this.productRepository.findAll();
+//        return this.productRepository.findAll();
+        return null;
     }
 
     public Product updateProduct(Product product){
-        return this.productRepository.save(product);
+//        return this.productRepository.save(product);
+        return null;
     }
 
     public void deleteProduct(Long id){
-        this.productRepository.deleteById(id);
+//        this.productRepository.deleteById(id);
+
     }
 
     public Product findById(Long id){
-        return this.productRepository.findById(id);
+//        return this.productRepository.findById(id);
+        return null;
     }
 
 
