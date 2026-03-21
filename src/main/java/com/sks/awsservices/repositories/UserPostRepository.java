@@ -11,6 +11,7 @@ import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryEnhancedRequest;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,10 +36,21 @@ public class UserPostRepository {
 //        List<UserPost> usersList = pagedRequest.stream().map(a-> a.items()).flatMap(a-> a.stream()).collect(Collectors.toList());
 
         List<UserPost> userPosts = new ArrayList<>();
-        UserPost userPost = userPostTable.getItem(Key.builder()
-                .partitionValue(userId)
-                .build());
-        userPosts.add(userPost);
+//        UserPost userPost = this.userPostTable.getItem(Key.builder()
+//                .partitionValue("1")
+//                .sortValue("2024-01-01")
+//                .build());
+//        userPosts.add(userPost);
+        Iterator<UserPost> results = this.userPostTable.query(r -> r
+                .queryConditional(
+                        QueryConditional.keyEqualTo(
+                                Key.builder().partitionValue(userId).build()
+                        )
+                )
+        ).items().iterator();
+        while(results.hasNext()){
+            userPosts.add(results.next());
+        }
         return userPosts;
     }
 }
